@@ -34,12 +34,9 @@ Every project with a GUI maintains **one fast, deterministic "heavy workday" cap
 
 Always inspect captured screenshots and videos yourself before citing them as evidence.
 
-## HTML prototypes (on demand, not mandatory bloat)
+## Presenting visual proposals (never prose-only)
 
-When proposing a bold screen redesign, an unbuilt screen, or a Layer 0/1 structural inversion discovered from visual friction, build a self-contained **HTML/CSS prototype** styled with `design.md`'s tokens (`color`, `type`, `space`) using the same realistic messy content — never ASCII art.
-
-- Keep owner review lightweight: do NOT force the owner through 3 mockups for every screen up front. Let agents fix clear visual craft weaknesses autonomously and show **Before/After real captures** first; reserve multi-option HTML prototypes for genuine `design.md`/model shifts or screens where the owner asks to explore alternatives.
-- Make interactive proposals clickable/typeable when cadence or layout shift matters, and keep prototypes fast and throwaway.
+Never present Layer 3B visual critiques or layout redesigns as text bullets alone — visual changes are useless until the owner sees them with their eyes. Always present them on the local HTML visual review page **side-by-side**: **Before (real built PNG screenshot / video)** on the left, **After (live HTML/CSS rendering styled with `design.md` tokens and the exact same messy content)** on the right, clickable to zoom and interactive (toggleable states/variants, typeable prompts) when cadence matters. Keep owner review light: only build multi-option HTML variants when proposing a real `design.md`/model shift or when the owner asks for alternatives; fix obvious pixel/alignment craft bugs autonomously and show Before/After real captures.
 
 ## Visual craft & upward discovery
 
