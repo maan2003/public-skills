@@ -57,5 +57,5 @@ As cluster branches finish, integrate them sequentially onto the main branch —
 
 When presenting a batch of decisions or clusters to the owner, serve a lightweight local HTML review page (never committed to git) with:
 
-- **Decisions view:** one card per `Kind: product` decision, showing relevant evidence/captures/videos, crisp options with recommended defaults, optional HTML prototypes in `product/design.md` tokens, and keyboard controls (`j`/`k`, `1`/`2`/`3`, `x` defer, `c` note) that auto-save to a local `decisions.json`.
+- **Decisions view:** one card per `Kind: product` decision written in plain, human prose — a concrete "what happens today" moment, crisp options, and honest trade-offs (never dense spec-citation walls or robotic `(1)/(2)` jargon), with optional captures/videos or HTML prototypes in `product/design.md` tokens, and keyboard controls (`j`/`k`, `1`/`2`/`3`, `x` skip, `c` note) that auto-save to a local `decisions.json`.
 - **Conformance view:** the clustered Loop 2 work (with approve/hold toggles before execution, or Before/After visual strips + `product/` diffs afterward) so the owner can skim in a minute and only intervene on exceptions.
