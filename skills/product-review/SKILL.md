@@ -6,30 +6,32 @@ user-invocable: true
 
 # Product Review
 
-A review judges the built product by driving it with hands and inspecting real visual evidence (screenshots and short videos), then writes its findings to a separate living file in `product/reviews/`. Never review from reading `product/*.md` or source code alone — a module states intent, while the running product reveals real friction, bugs, and dumb interactions.
+A review judges the product at one explicit zoom level and writes its findings to a separate living file in `product/reviews/`. High-level reviews work statically from `product/` and the codebase; flow and polish reviews drive the built product with hands and inspect real screenshots and short videos.
 
 ## Scope tightly (one bounded unit per review)
 
 An agent given the whole product spreads thin, skips edge cases, and produces generic surface remarks. Every review takes **one small, explicit scope** matched to its zoom level:
 
-- **`high-level` review:** one `journey` end-to-end, OR one cross-cutting seam (such as keyboard/navigation consistency across screens, or phone ergonomics across screens). Focus strictly on screen shapes, bets, mental model, and cross-area friction. Ignore minor visual nits.
-- **`flow` review:** **one `flow` × one device** (for example, `chat.Write an idea` on `phone`). Drive the happy path, full typing/editing when writing is involved, and 3–4 realistic edge cases (empty, long text, cancel/undo mid-flow, offline/error).
-- **`polish` review:** **one `screen` × all declared states × one device** (for example, `chat.Thread` across empty, short, long history, stuck draft, flash, error, unpaired on `phone`). Run the visual critique from `product-form` on every state.
-- **`consistency` review (static, no GUI):** cross-check `product/*.md` and `product/design.md` against each other and against the codebase for contradictions, stale wording, deleted concepts, broken token links, and `not agreed` gaps.
+- **`high-level` review (static: `product/` + code):** one `journey` end-to-end, one core area cluster, or one cross-cutting seam (such as keyboard/navigation consistency across screens, or phone ergonomics). Focus strictly on screen shapes, bets, mental model, cross-area friction, and weird or dumb flows revealed by `product/` and the implementation. Ignore minor visual nits; no need to boot the app.
+- **`flow` review (live app):** **one `flow` × one device** (for example, `chat.Write an idea` on `phone`). Drive the happy path, full typing/editing when writing is involved, and 3–4 realistic edge cases (empty, long text, cancel/undo mid-flow, offline/error).
+- **`polish` review (live app):** **one `screen` × all declared states × one device** (for example, `chat.Thread` across empty, short, long history, stuck draft, flash, error, unpaired on `phone`). Run the visual critique from `product-form` on every state.
+- **`consistency` review (static):** cross-check `product/*.md` and `product/design.md` against each other and against the codebase for contradictions, stale wording, deleted concepts, broken token links, and `not agreed` gaps.
 
 To review a whole product, run parallel `product-review` agents — one per bounded unit — rather than expanding one agent's scope.
 
 ## Method
 
 1. **Load context:** read `product/index.md`, `product/design.md`, the module(s) in scope, and any existing `product/reviews/` files touching the same scope so you don't duplicate already-logged findings.
-2. **Drive the real product:** launch disposable fixture state via the capture harness in `product/design/`. Operate it the way the user does (keyboard on laptop, taps/flicks on phone). Record **short videos** for flows, typing, scrolling, and multi-step interactions; capture **screenshots** for static states and layout defects. Inspect every capture yourself.
+2. **Gather real evidence for your zoom level:**
+   - For **`high-level`** (and `consistency`): inspect `product/*.md`, any existing captures in `product/design/`, and the actual implementation code to verify how flows, keys, and states really work (not just what the docs claim).
+   - For **`flow`** and **`polish`**: launch disposable fixture state via the capture harness in `product/design/` and drive the built product the way the user does (keyboard on laptop, taps/flicks on phone). Record **short videos** for flows, typing, scrolling, and multi-step interactions; capture **screenshots** for static states and layout defects. Inspect every capture yourself.
 3. **Evaluate at the right zoom level:**
    - **Shape & mental model (`high-level`):** does each screen's shape serve the heaviest flow landing on it, or does it force scrolling, hunting, or holding state in memory? Are there unnecessary screens, redundant concepts, or broken boundaries between areas?
    - **Targeted reference comparison (when judging shape or a core interaction):** compare the part or flow against the best-in-class product for that specific job (not the closest whole product). Note what costs more here and whether an intentional `bet` justifies the difference. Do not stall on capturing external references for obvious bugs or minor parts.
    - **Borrowed genre:** flag controls or words imported from the wrong kind of product (e.g., redundant modal buttons or desktop toolbars inside a keyboard-first editor) and name what belongs there instead.
    - **Hands-on flow cost (`flow`):** count keys/taps and mode transitions, test `escape` and `undo` mid-flow, and test every `value` `test:` from `product/index.md` — especially whether the system could eliminate a step and whether phone works comfortably with one thumb. A flow that cannot be finished with the documented keys/gestures is a failed flow.
    - **Visual craft (`polish`):** run the 8-point critique from `product-form` across all captured states.
-4. **Require concrete evidence:** every finding must cite an observed video clip/timestamp, screenshot path, or exact reproducible key/tap sequence. Drop speculative filler.
+4. **Require concrete evidence:** every finding must cite something verified — an observed video clip/timestamp or screenshot path (for `flow`/`polish`), or exact `product/` clauses, existing captures, and code behavior (for `high-level`/`consistency`). Drop speculative filler.
 
 ## Output: `product/reviews/<YYYY-MM-DD>-<scope>.md`
 

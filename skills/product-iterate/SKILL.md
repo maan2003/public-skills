@@ -14,10 +14,10 @@ The core constraint: **agent work is cheap and parallel; owner attention is scar
 
 Always settle higher zoom levels before spending agent cycles polishing lower ones:
 
-1. **Pass 1 — High-level spine (`high-level`):**
-   - Scope: fan out 1 `product-review` agent per `journey` in `product/` (plus optional cross-cutting seams such as unified keyboard navigation or phone ergonomics) and 1 static `consistency` agent.
-   - Goal: surface structural flaws, bad bets, awkward screen shapes, and cross-area contradictions.
-   - Gate: present the `decide` cards to the owner in an HTML Visual Review Deck and land the settled high-level shape before running Pass 2 on affected areas.
+1. **Pass 1 — High-level spine (`high-level`, static):**
+   - Scope: fan out a small number of `product-review` agents over `product/` and the codebase (for example, 1 per core journey/cluster or cross-cutting seam — keep the count manageable, such as 2–5 agents). No need to boot the app or record videos.
+   - Goal: surface structural flaws, bad bets, awkward screen shapes, weird implementations, and cross-area contradictions.
+   - Gate: talk through the synthesized `decide` items directly with the owner (plain discussion is enough; add optional HTML prototypes only where a visual makes a shape trade-off clearer) and settle the high-level direction before zooming into Pass 2.
 2. **Pass 2 — Flows and interactions (`flow`):**
    - Scope: fan out 1 `product-review` agent per `flow × device` (`laptop` and `phone` separately), grouped in waves by `runs:` (Wave 1: daily heavyweights such as `>= 10/day`; Wave 2: rarer flows).
    - Goal: eliminate extra steps, bad chords, broken modes, phone thumb friction, and edge/error failures, backed by short recorded videos.
@@ -35,7 +35,7 @@ Spawn parallel `product-review` agents — one per bounded unit — so no agent 
 One coordinator reads the wave's `product/reviews/*.md` files, merges duplicate findings across areas, ranks by `runs × cost`, and separates the work into two tracks:
 
 - **`fix` track (clear bugs, visual glitches, spec drift, obvious value violations):** dispatch parallel implementation agents in isolated workspaces/branches grouped by area to avoid merge conflicts. Each builder fixes the code, updates `product/*.md` if behavior changed, runs tests, records **Before / After** screenshots or short videos, and updates the finding's status in `product/reviews/`.
-- **`decide` track (shape calls, trade-offs, unagreed states, `index.md` proposals):** cap each owner batch at ~8–15 highest-impact items. For each item, an agent builds **2–3 sharply contrasted HTML prototypes** styled with `product/design.md` tokens (renderable at both laptop and phone widths), drafts the corresponding `product/*.md` diff if helpful, and pairs them with the **current-build video or screenshots**.
+- **`decide` track (shape calls, trade-offs, unagreed states, `index.md` proposals):** cap each owner batch at ~8–15 highest-impact items. For Pass 1 (`high-level`), a concise written discussion of the trade-offs is usually enough (add HTML prototypes only when a visual clarifies a shape call). For Pass 2/3 (`flow` and `polish`), build **2–3 sharply contrasted HTML prototypes** styled with `product/design.md` tokens (renderable at both laptop and phone widths), draft any `product/*.md` diff, and pair them with the **current-build video or screenshots** in a local HTML Visual Review Deck.
 
 ### 3. Build the local HTML Visual Review Deck
 Generate a single self-contained local HTML page (stored outside git or in a temporary review output directory, opened in the owner's browser) with two views:
