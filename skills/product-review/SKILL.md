@@ -1,69 +1,68 @@
 ---
 name: product-review
-description: "The review tool of the Product Model: judges a product by comparison, part by part, against the product that does each part's job best, and by doing its flows with hands. Use when asked to review, judge, critique, or audit a product, a screen, a part, or a design change in a project that adopts the Product Model, before a design lands or after it is built. Load product-model and product-form first; this skill adds the review method over them."
+description: "Scoped, hands-on product review that drives the built application, captures screenshots and short videos, evaluates against product/index.md and product/design.md, and records living findings in product/reviews/<date>-<scope>.md. Load product-model and product-form first."
+user-invocable: true
 ---
 
 # Product Review
 
-A model states its parts as facts. A reader of the model sees the facts and not what they cost, and a reader of the pictures sees a whole that looks like what the claim says. So a review of the model alone passes the parts that most betray the claim. This skill makes the reviewer do two things a reader does not: put each part beside the product that does its job best, and do the flows with hands, in the product and in the reference, and count.
+A review judges the built product by driving it with hands and inspecting real visual evidence (screenshots and short videos), then writes its findings to a separate living file in `product/reviews/`. Never review from reading `product/*.md` or source code alone — a module states intent, while the running product reveals real friction, bugs, and dumb interactions.
 
-The reviewer judges by comparison, never from taste. A finding is a difference between the product and its reference that no bet names on purpose, with a cost per visit and the runs it lands on. The reviewer is not the author of the model.
+## Scope tightly (one bounded unit per review)
 
-## Evidence
+An agent given the whole product spreads thin, skips edge cases, and produces generic surface remarks. Every review takes **one small, explicit scope** matched to its zoom level:
 
-The model under `product/`, `index.md` first, then every module and `design.md`; the captures and storyboards the model points at, looked at one by one; the built product, run for real, for every flow and part the model marks built; and the references, run for real. Source code is not evidence: the review judges what the record claims, what the renders show, and what the product does under the reviewer's hands. Nothing in `product/` changes during a review.
+- **`high-level` review:** one `journey` end-to-end, OR one cross-cutting seam (such as keyboard/navigation consistency across screens, or phone ergonomics across screens). Focus strictly on screen shapes, bets, mental model, and cross-area friction. Ignore minor visual nits.
+- **`flow` review:** **one `flow` × one device** (for example, `chat.Write an idea` on `phone`). Drive the happy path, full typing/editing when writing is involved, and 3–4 realistic edge cases (empty, long text, cancel/undo mid-flow, offline/error).
+- **`polish` review:** **one `screen` × all declared states × one device** (for example, `chat.Thread` across empty, short, long history, stuck draft, flash, error, unpaired on `phone`). Run the visual critique from `product-form` on every state.
+- **`consistency` review (static, no GUI):** cross-check `product/*.md` and `product/design.md` against each other and against the codebase for contradictions, stale wording, deleted concepts, broken token links, and `not agreed` gaps.
 
-## Scope
+To review a whole product, run parallel `product-review` agents — one per bounded unit — rather than expanding one agent's scope.
 
-A review has a scope: one screen, with the flows that land on it in `runs:` order, or one part, or one flow. Whoever asks for the review sets it. A whole product is reviewed as one review per screen, and whoever asked ranks the reports together afterwards. A reviewer given the whole product at once spreads thin and reports the surface of everything and the cost of nothing.
+## Method
 
-## The method, in order
+1. **Load context:** read `product/index.md`, `product/design.md`, the module(s) in scope, and any existing `product/reviews/` files touching the same scope so you don't duplicate already-logged findings.
+2. **Drive the real product:** launch disposable fixture state via the capture harness in `product/design/`. Operate it the way the user does (keyboard on laptop, taps/flicks on phone). Record **short videos** for flows, typing, scrolling, and multi-step interactions; capture **screenshots** for static states and layout defects. Inspect every capture yourself.
+3. **Evaluate at the right zoom level:**
+   - **Shape & mental model (`high-level`):** does each screen's shape serve the heaviest flow landing on it, or does it force scrolling, hunting, or holding state in memory? Are there unnecessary screens, redundant concepts, or broken boundaries between areas?
+   - **Targeted reference comparison (when judging shape or a core interaction):** compare the part or flow against the best-in-class product for that specific job (not the closest whole product). Note what costs more here and whether an intentional `bet` justifies the difference. Do not stall on capturing external references for obvious bugs or minor parts.
+   - **Borrowed genre:** flag controls or words imported from the wrong kind of product (e.g., redundant modal buttons or desktop toolbars inside a keyboard-first editor) and name what belongs there instead.
+   - **Hands-on flow cost (`flow`):** count keys/taps and mode transitions, test `escape` and `undo` mid-flow, and test every `value` `test:` from `product/index.md` — especially whether the system could eliminate a step and whether phone works comfortably with one thumb. A flow that cannot be finished with the documented keys/gestures is a failed flow.
+   - **Visual craft (`polish`):** run the 8-point critique from `product-form` across all captured states.
+4. **Require concrete evidence:** every finding must cite an observed video clip/timestamp, screenshot path, or exact reproducible key/tap sequence. Drop speculative filler.
 
-### 1. The claim
+## Output: `product/reviews/<YYYY-MM-DD>-<scope>.md`
 
-From `index.md`, write in one line what the product says it is and what it says it is not. Every later step holds a part to this line, not the product as a whole: a whole can look like its claim while its parts belong to another kind of product.
+Write the review to a separate living Markdown file under `product/reviews/` (for example `product/reviews/2026-11-26-idea-phone.md` or `product/reviews/2026-11-26-spine-idea-journey.md`). Update statuses in place as findings are resolved.
 
-### 2. References, per part
+Structure the file concisely:
 
-A reference is the product that does one part's job best, not the product that is most like the whole. Take every `part` in `design.md` and every `shows:` line of every screen, singly or as a set of parts that work together (a list and its filter, a body and the place one writes into it, a prompt and its answers). For each:
+```markdown
+# Review: <scope> (<zoom level>)
 
-- Name the job in one line, without naming the part.
-- Name the product of the claimed kind that does that job best. When no product of the claimed kind does the job, name the best product of any kind and say so; the claim then asks how that job would look done in the claimed kind.
-- Get a picture of the reference in the same state, as an image. Run it and take a screenshot, or fetch a screenshot when it cannot be run. The rule of sources from `product-form` applies to references too. Save it under the review's own directory, named by the part, never under `product/`. A reference chosen because it was easy to run is a reference by convenience, and the report says so.
+- **Date:** YYYY-MM-DD
+- **Commit:** <short sha>
+- **Device:** laptop | phone | both | static
+- **Harness / captures:** <paths to videos and screenshots>
 
-The list of parts and their references goes in the report, so the next review starts from it and a reference changes only with a reason.
+## Summary
+2–4 sentences: what works well, and the single worst problem observed.
 
-### 3. Side by side
+## Findings (ranked by `runs × cost`)
 
-For every part, with the product's capture and the reference's picture both in view, record the same facts of each: where the text lives; what is drawn around it; the modes available there; the keys; what the cursor and a selection can do there; how one enters and leaves; what undo covers. Each fact on the product's side carries one of two marks: seen, from a run or a capture, or read, from the record. A read fact on a built part is not a fact yet, and the reviewer runs the part to replace it. A part whose modes, escape, or undo the reviewer could not see is reported as not judged, never as fine. Every difference from the reference is a finding unless a `bet` or `rule` in the model names that difference on purpose, and then the record cites the bet. A part not compared is a miss and is listed as one.
+### 1. <short concrete title>
+- **Level:** high-level | flow | polish
+- **Action:** fix | decide
+- **Status:** open | fixed | decided | wontfix
+- **Where:** `<module>.<Flow or Screen>` (step or state)
+- **Evidence:** `<video or screenshot path>` + exact observed behavior
+- **Cost:** what the user pays per visit × flow `runs:` (and which `value`, `bet`, `token`, or `rule` it violates)
+- **Direction:** concrete fix (for `fix`) or the 2–3 options worth prototyping visually (for `decide`)
+```
 
-### 4. The flows, with hands
+Tag actions cleanly:
 
-Take every flow in scope with `runs:` of ten a day or more, most runs first. Do each in the product for real where it is built, and in your head, with only the keys, gestures, and modes the model gives, where it is not. Do the same job in its reference for real. Count keys. Name the mode at each step. Say what escape and undo do at each step, in both. Every job where the user writes gets the full treatment: write several lines, go back and change something in the middle, then finish. Each gap between product and reference is a cost per visit, multiplied by `runs:`. A job the evidence does not let the reviewer finish with the keys given is a failed flow, and its cost is the whole visit times `runs:`, not a footnote about the record. Silence on the heaviest flow is the worst finding, not an inferred one.
+- `fix`: clear bug, visual glitch, broken flow, stale copy, spec-vs-code drift, or obvious violation of `product/index.md` with one clear remedy.
+- `decide`: genuine product/UX trade-off, `bet` change, screen reshape, or unagreed state where owner taste should choose between visual options.
 
-### 5. Borrowed genre
-
-List every part and every word in the model and the captures that belongs to another kind of product than the claimed one: inputs, placeholders, buttons, toolbars, badges, counters, toasts, tabs, or whatever the claimed kind does without. For each, say what the claimed kind has there instead.
-
-### 6. The values, per part
-
-Ask each value's `test:` question from `index.md` of each part in `design.md`, one part at a time, and record each no. A product passes its values as a whole long after its parts have failed them.
-
-### 7. Shape, then surface
-
-Run the walk from `product-model` over the flows of step 4, and the critique from `product-form` over the screens they land on. Findings from those steps rank with the rest.
-
-## The report
-
-In this order:
-
-1. The single worst thing, in three sentences, with the reference comparison that shows it and why a reader of the model alone would not see it.
-2. The ten worst problems, ranked by `runs:` of the flow times the cost per visit. Each names: the part or screen; the flow; the reference and its capture path; what the product does instead; what it costs; what it should be; the value, bet, token, or rule it goes against.
-3. The parts compared, each with its reference and capture path, and the parts not compared, with why.
-4. Three things the product does better than its references.
-
-A report that names no part, or ranks by surprise instead of runs times cost, is not a review.
-
-## Reviewing a change
-
-A change is reviewed the same way, over the parts and flows it touches, with the form before and after both in view, and the reference beside them. A change that moves a part closer to its reference needs no bet; a change that moves it away needs one, written in the model in the same change.
+Do not modify product code during a review. Update `product/*.md` during a review only if explicitly asked; otherwise leave edits to the implementation pass.

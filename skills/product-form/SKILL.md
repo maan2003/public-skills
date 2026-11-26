@@ -1,56 +1,60 @@
 ---
 name: product-form
-description: "The UI design layer of the Product Model: how a product looks and moves. Use when designing, reviewing, or changing the appearance of anything the user sees in a project that adopts the Product Model: layout, type, color, spacing, parts and their states, motion, storyboards, or the design language in product/design.md. Load product-model first; this skill adds the form layer under it."
+description: "The visual and interaction craft layer of the Product Model: design tokens in product/design.md, scriptable screenshot and video captures, HTML visual prototypes for proposals, and form critique. Load product-model first when work touches appearance, captures, or visual proposals."
+user-invocable: true
 ---
 
 # Product Form
 
-The Product Model (the `product-model` skill) holds intent: who the user is, their day, values, bets, journeys, flows, concepts, screens, rules. This skill holds form: how that intent looks and moves. Intent is UX design, form is UI design. They differ in material, method, judge, and timing, so they are two skills over one model: form hangs its files off the model's declarations and adds no second vocabulary.
+`product-model` defines what the user sees and does; `product-form` defines how it looks, moves, and is shown visually. Form hangs directly off the model's declarations and adds no separate vocabulary.
 
-Form is judged after intent. A form finding on a screen whose shape fails its heaviest flow is wasted, so a review runs the model's walk first and the critique below second, and reports in that order. The review that runs the walk, the comparison against references, and the critique together is the `product-review` skill.
+Always judge form in zoom order: do not polish layout or spacing on a screen whose high-level shape or flow is about to change.
 
-## The rule of sources
+## The rule of reproducible visuals
 
-A picture in `product/` is a render of a source a machine can run: the built product, or prototype code such as an HTML frame, a SwiftUI view, or, where the product is text, a text frame. Nobody hand-draws pixels. Every image has, beside it, the source it was rendered from and the command that made it, so it can be made again. A capture that cannot be made again is not evidence and not form.
+Every screenshot or video in `product/` comes from a scriptable, runnable source — either the built product driven through a capture harness, or an HTML prototype. Never hand-draw pixels and never use ASCII art `mock:` blocks. Keep the command or scenario that produces each capture beside the harness so any agent can regenerate it after a change.
 
-## design.md
+## `product/design.md`
 
-`product/design.md` is the module of the design language. Like every module it names only what the user can see and is written in the third person. It maps to code in one place, the theme or the style module, and that mapping is code documentation, not the module.
+`product/design.md` is the visual design language, written in the third person and user-visible terms. Code-to-token mapping lives in code comments or the theme module, not in `design.md`.
 
 Declarations:
 
-- `token <group>`: the named values of the language, in four groups: `color`, `type`, `space`, `time`. A token names a meaning, not an appearance: `attention` rather than `yellow`. One line per token: the name, the value, and what it means to the user, such as `attention · yellow · what wants the user now`. A value that appears in two tokens is one token with two names, which is a cut.
-- `part <Name>`: a piece of screen used on more than one screen: a row, a header, the echo line, the status line, the box, a menu, a prompt, the card's words. `purpose:` one sentence. `looks:` its layout in words, naming the tokens it uses. `states:` each state it can be in and how it looks, one line each. `used on:` the screens, by token. `form:` a text frame or a captured render of its full state.
-- `motion <Name>`: something that moves or changes over time. `means:` what the change tells the user. `lasts:` a `time` token. A motion with no meaning is decoration and is a cut.
-- `rule <name>`: how two parts look together, as one `when ... then ...` sentence, such as when an echo shows, then the card's words give way.
+- `token <group>`: named semantic values in four groups — `color`, `type`, `space`, `time`. Name meanings, not raw hues (`attention`, not `yellow`). One line per token: `<name> · <value> · <meaning>`. Cut duplicate tokens that share a value without distinct meaning.
+- `part <Name>`: a reusable UI piece appearing on multiple screens (status line, echo line, row, draft, menu, prompt, phone bar). Labels: `purpose:`, `looks:` (layout naming tokens), `states:` (one line per visual state), `used on:` (screen tokens), `captures:` (optional links to built captures).
+- `motion <Name>`: any change over time. Labels: `means:` (what the change communicates), `lasts:` (a `time` token). Cut decorative motion with no meaning.
+- `rule <name>`: one `when ... then ...` sentence stating how two parts behave visually together.
 
-## Form on a screen
+## Captures and short videos
 
-A screen in its area module keeps `shows:` as the order of what the user needs. Its `mock:` is its form where the product is text. Where the product is not text, the screen carries `form:` instead: the layout in words and tokens, and the path to the prototype source and its render. One form per device when devices differ.
+Every project with a GUI maintains a scriptable capture harness in `product/design/` (using the project's headless compositor, browser automation, or simulator) that drives disposable fixture state at every target device size (such as laptop and phone) with named scenarios — never manual prose recipes with fragile hand-typed steps.
 
-## Storyboards
+Choose the medium by what is being examined:
 
-A storyboard is one flow as frames: one frame per step, captured from the built product, with the key or gesture between frames. It lives in `product/storyboards/<flow name>.md`, one file per flow, and the flow carries `storyboard:` with the path. Each frame names the device, the size, the date, and the command that captured it. A recording replaces frames only when timing is the behaviour under review. A frame that no longer matches the built product is a finding of the critique, and the storyboard is remade when the flow changes.
+- **Screenshots (PNG):** static layout, density, wrapping, alignment, clipping, contrast, and screen states (`empty`, `loading`, `partial`, `error`, `full`).
+- **Short videos (WebM/MP4 playable in HTML `<video>`):** multi-step flows, typing/editing cadence, scrolling, transitions, menus/prompts opening and closing, phone thumb navigation, and error/reconnect behavior. Prefer a 5–20 second video over a wall of static frames whenever feel or sequence matters.
 
-## The critique
+Always inspect captured screenshots and videos yourself before citing them as evidence.
 
-The critique is the form review. It runs on renders, after the model's walk, over the screens the walked flows land on, in every state the screen declares, on every device. Per screen:
+## HTML prototypes for proposals
 
-1. The squint test. Blur the render. What stands out must be what the heaviest flow needs first, in the order of the screen's `shows:`.
-2. Hierarchy. At most three levels of emphasis on one screen, and each `color` and `type` token used for one meaning.
-3. Consistency. The same part looks the same on every screen it is used on. Name each deviation with its screen.
-4. Rhythm. Spacing follows the `space` tokens, lines are a readable length, and like things align.
-5. States. Every declared state is rendered and reads like the product, not like a failure of it.
-6. Legibility. Text meets a contrast floor on its background, and the attention colors are told apart at a glance.
-7. Motion. Each motion has a meaning and a `time` token. Nothing moves for decoration.
-8. Words. Every label is a word the model uses.
+When proposing an unbuilt screen, a reshaped layout, or competing options for a `decide` item, build a self-contained **HTML/CSS prototype** styled with `design.md`'s exact tokens (`color`, `type`, `space`) rather than ASCII art or prose descriptions.
 
-A finding names the screen, the state, the part, what the eye does, what it should do, and which token, part, or rule it goes against. Rank by the `runs:` of the flows on the screen. Report after the UX findings, never instead of them.
+- Render every proposal at each relevant device viewport (e.g., laptop and phone widths side by side or toggleable).
+- Make multi-step flow proposals interactive (clickable/key-driven state transitions or stepped frame toggles) so the owner experiences the proposed flow in seconds.
+- Keep prototypes fast and throwaway — the goal is high-fidelity visual judgment before paying full implementation cost.
 
-## Proposing a change
+## Visual critique checklist
 
-Show the form after the change, as a changed mock or a prototype render, and name the tokens and parts it uses. A change that needs a new color, size, or timing adds a token or uses one that exists. A new part is added only when no existing part fits, and it says which parts it replaces. A change to a token changes every screen that uses it, and the proposal says so.
+When reviewing a screen's form (Pass 3 `polish`, or after a visual change), inspect rendered captures across every declared state and device:
 
-## Capturing
+1. **Squint test:** what stands out first matches the top items in the screen's `shows:`.
+2. **Hierarchy:** at most three emphasis levels per screen; each `color` and `type` token keeps one meaning.
+3. **Consistency:** shared `part`s look and behave identically across every screen they appear on.
+4. **Rhythm and geometry:** spacing obeys `space` tokens; no overlapping gutters/cursors, mid-line clipping, awkward wrapping, or dead chrome.
+5. **States:** `empty`, `loading`, `partial`, `error`, and `full` are all rendered and coherent (not unstyled error dumps or blank screens).
+6. **Legibility and reach:** text contrast is comfortable; attention states are distinguishable at a glance; touch targets on phone are comfortably reachable with one thumb.
+7. **Motion:** every animation/update communicates meaning and uses a `time` token without flicker or jumpiness.
+8. **Words:** every visible label uses the current `product/` vocabulary (no stale terminology from renamed features).
 
-Use the project's own render workflow and name it in the frame: for a web UI the browser automation the repository uses, for a native UI its headless compositor. Capture every device the user has at that device's size. Inspect each capture before it goes in; a capture nobody looked at proves nothing.
+Each visual finding cites the screen, device, state, capture path (screenshot or video timestamp), what is wrong visually, and which token, part, or rule it violates.
