@@ -16,7 +16,7 @@ The core design: **separate product decisions from code conformance into two dec
 ## Work through the three layers in order
 
 1. **Layer 1 — Product Review (`product/` only, static, fast):**
-   - Fan out parallel `product-review` agents over `product/*.md` — typically **1 per `journey`** (pushing on variations, one-off exceptions, modes, mistakes, and `rejected:` ripples) plus **1 whole-`product/` coherence & messy-workday pass**. No GUI boot.
+   - Fan out parallel `product-review` agents over `product/*.md` — **1 per `journey`** (pushing on realistic variations, edge cases, and non-happy-path situations a heavy daily user hits) plus **1 whole-`product/` coherence pass** (including `rejected:` ripples). No GUI boot.
    - Present the synthesized `Kind: product` decisions to the owner (plain discussion or the local HTML review page) and settle `product/*.md` before investing in code rewrites or live captures.
 2. **Layer 2 — Code Audit (`product/` ↔ `code`, static, fast):**
    - Fan out parallel `product-review` agents by subsystem (e.g. GUI crates vs host/protocols) to find forward divergences (`product/ → code`), zombies, undocumented live features, and structural model drift (`code → product/`).

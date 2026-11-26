@@ -13,11 +13,11 @@ A review inspects one artifact layer at a time and writes living findings to `pr
 Every review picks **one layer** and **one bounded scope**:
 
 ### Layer 1 — Product Review (`product/` only, static, fast)
-*Core question: "If I lived in this product — on normal days and messy 99th-percentile days — where does the model contradict itself, trap me, or leave a real goal impossible?"*
+*Core question: "Where does this model break, contradict itself, trap a heavy daily user, or leave a real goal with no clean path?"*
 
 Do **not** boot the app. Pick one scope:
-- **One `journey` (variations & edge cases):** walk the journey step by step, pushing on realistic variations at every step — different kinds of work, one-off exceptions to defaults, every mode/state, multi-item or multi-actor concurrency, mistakes/undo/interruptions, offline or second-device handoffs, and lingering consequences of `rejected:` choices.
-- **Whole `product/` (coherence & messy workday):** trace `product/*.md` and `product/design.md` against each other (including every `rejected:` entry against other modules' `does:`, `rule:`, and `states:`, plus `not agreed` gaps) and walk a realistic, messy workday across `index.md`'s `day:` goals to surface cross-module contradictions and missing paths.
+- **One `journey`:** walk the journey step by step, pushing on realistic variations, edge cases, and non-happy-path situations a heavy daily user hits — report where the model breaks, contradicts itself, traps the user, or leaves a real goal with no clean path.
+- **Whole `product/` (coherence):** cross-check all `product/*.md` files and `product/design.md` against each other (including every `rejected:` entry against other modules' `does:`, `rule:`, and `states:`, plus `not agreed` gaps) to catch cross-module contradictions and gaps outside any single journey.
 
 Only peek at code during Layer 1 when needed to tell whether a surprising behavior is a `product` spec flaw or a `code` bug.
 
