@@ -16,6 +16,7 @@ An agent given the whole product spreads thin, skips edge cases, and produces ge
 - **`flow` review (live app):** **one `flow` × one device** (for example, `chat.Write an idea` on `phone`). Drive the happy path, full typing/editing when writing is involved, and 3–4 realistic edge cases (empty, long text, cancel/undo mid-flow, offline/error).
 - **`polish` review (live app):** **one `screen` × all declared states × one device** (for example, `chat.Thread` across empty, short, long history, stuck draft, flash, error, unpaired on `phone`). Run the visual critique from `product-form` on every state.
 - **`consistency` review (static):** cross-check `product/*.md` and `product/design.md` against each other and against the codebase for contradictions, stale wording, deleted concepts, broken token links, and `not agreed` gaps.
+- **`reverse` review (`code → product/`, static):** walk the codebase in reverse against `product/*.md` to find (1) screens, actions, keybindings, protocols, crates, or tables that serve nothing in `product/` — tagged **zombie** (leftover from retired designs → `Kind: code` to delete) vs **undocumented** (real built feature → `Kind: product` to document or cut) — and (2) places where internal code structure is still modeled around a retired mental model and fights `product/`.
 
 To review a whole product, run parallel `product-review` agents — one per bounded unit — rather than expanding one agent's scope.
 
@@ -23,7 +24,7 @@ To review a whole product, run parallel `product-review` agents — one per boun
 
 1. **Load context:** read `product/index.md`, `product/design.md`, the module(s) in scope, and any existing `product/reviews/` files touching the same scope so you don't duplicate already-logged findings.
 2. **Gather real evidence for your zoom level:**
-   - For **`high-level`** (and `consistency`): inspect `product/*.md`, any existing captures in `product/design/`, and the actual implementation code to verify how flows, keys, and states really work (not just what the docs claim).
+   - For **`high-level`**, **`consistency`**, and **`reverse`**: inspect `product/*.md`, any existing captures in `product/design/`, and the actual implementation code to verify how flows, keys, states, and internal models really work (not just what the docs claim).
    - For **`flow`** and **`polish`**: launch disposable fixture state via the capture harness in `product/design/` and drive the built product the way the user does (keyboard on laptop, taps/flicks on phone). Record **short videos** for flows, typing, scrolling, and multi-step interactions; capture **screenshots** for static states and layout defects. Inspect every capture yourself.
 3. **Evaluate at the right zoom level:**
    - **Shape & mental model (`high-level`):** does each screen's shape serve the heaviest flow landing on it, or does it force scrolling, hunting, or holding state in memory? Are there unnecessary screens, redundant concepts, or broken boundaries between areas?

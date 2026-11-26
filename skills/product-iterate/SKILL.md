@@ -18,7 +18,7 @@ The core design: **separate product decisions from code conformance into two dec
 Work through three zoom passes, settling higher levels before spending cycles polishing lower ones:
 
 1. **Pass 1 — High-level spine (`high-level`, static):**
-   - Fan out a small number of `product-review` agents (typically 2–5) over `product/` and the codebase — e.g., by core journey cluster or cross-cutting seam (navigation/keys, phone ergonomics). No need to boot the app or record videos.
+   - Fan out a small number of `product-review` agents (typically 2–5) over `product/` and the codebase — e.g., by core journey cluster or cross-cutting seam (navigation/keys, phone ergonomics), plus optional `reverse` (`code → product/`) reviews to surface zombie code, undocumented features, and structural model drift. No need to boot the app or record videos.
    - Surface structural flaws, bad bets, awkward screen shapes, `not agreed` holes, and cross-area contradictions (`Kind: product`).
    - Present the synthesized `product` decisions to the owner (plain discussion or a lightweight local HTML review page showing existing captures + optional visual options) and settle the spine before zooming into Pass 2.
 2. **Pass 2 — Flows and interactions (`flow`, live app):**
