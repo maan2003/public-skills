@@ -79,7 +79,8 @@ Every edit to files under `product/` triggers manual review of those changed fil
 - `product-model-bootstrapping`: creating a repository's first `product/` directory and starter capture harness.
 - `product-form`: `product/design.md`, scriptable screenshot/video captures, HTML prototypes, and visual critique.
 - `product-review`: tightly scoped hands-on review of one journey, one `flow × device`, or one `screen × device`, saved to `product/reviews/`.
-- `product-iterate`: coordinating multiple agents top-down (`high-level` → `flow` → `polish`) with a visual HTML review deck for fast owner judgment.
+- `product-iterate`: coordinating Loop 1 (Product) and Loop 2 (Code Conformance) top-down (`high-level` → `flow` → `polish`) with an optional local HTML visual review page.
+- `product-conform`: autonomous Loop 2 builder that diagnoses and rewrites broken code models for a cluster of code bugs instead of adding narrow `if` band-aids.
 
 ## Adopting the convention
 
