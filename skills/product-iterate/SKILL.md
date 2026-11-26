@@ -8,22 +8,24 @@ user-invocable: true
 
 This skill coordinates multiple agents around `product/` while keeping human attention strictly on product decisions. Load `product-model`, `product-form`, and `product-review` first.
 
-The core design: **separate product decisions from code conformance into two decoupled loops**, using `product/*.md` as the contract between them.
+The core design: **separate product decisions from code conformance into two decoupled loops**, using `product/*.md` as the contract between them. Rank both loops by `runs × cost` (high-frequency daily loops first; respect deferred or on-hold areas).
 
 - **Loop 1 — Product Loop (human in the loop):** makes `product/` itself great (bets, journeys, edge cases, missing primitives, design language). Every edit to `product/` triggers manual owner review.
 - **Loop 2 — Code Conformance Loop (autonomous, minimal human oversight):** makes the built app cleanly match `product/`. Never dispatches one agent per bug — clusters code bugs by root model and delegates each cluster to a builder running `product-conform` so broken abstractions get rewritten instead of patched with narrow `if` band-aids.
 
-## Work through the three layers in order
+## Work through the three layers (and loop back as needed)
 
 1. **Layer 1 — Product Review (`product/` only, static, fast):**
    - Fan out parallel `product-review` agents over `product/*.md` — **1 per `journey`** (pushing on realistic variations, edge cases, and non-happy-path situations a heavy daily user hits) plus **1 whole-`product/` coherence pass** (including `rejected:` ripples). No GUI boot.
-   - Present the synthesized `Kind: product` decisions to the owner (plain discussion or the local HTML review page) and settle `product/*.md` before investing in code rewrites or live captures.
+   - Deduplicate across reviewers and present **one compact batch** of `Kind: product` decisions to the owner (short text for 1–3 calls, local HTML review page for 4+ calls) before investing in code rewrites or live captures.
 2. **Layer 2 — Code Audit (`product/` ↔ `code`, static, fast):**
    - Fan out parallel `product-review` agents by subsystem (e.g. GUI crates vs host/protocols) to find forward divergences (`product/ → code`), zombies, undocumented live features, and structural model drift (`code → product/`).
-   - Route `undocumented` features to Loop 1 ("document or cut?"); cluster all `Kind: code` bugs and zombies into Loop 2 conformance waves.
+   - Route `undocumented` features and ambiguous deletions through Loop 1 first (*"Kill or Document?"*); cluster settled `Kind: code` bugs and confirmed zombies into Loop 2 conformance waves.
 3. **Layer 3 — Live Review (running app, videos + screenshots):**
    - Once Layers 1 and 2 settle, fan out `product-review` agents per **`journey × device`** (ordered by `runs:`) — plus focused **`screen × device`** state passes where visual polish needs depth.
-   - Capture short videos for journeys/transitions and screenshots for states/defects. Escalate any structural surprise to Loop 1; route runtime/visual defects (`Kind: code`) to Loop 2.
+   - Capture short videos for journeys/transitions and screenshots for states/defects. Escalate any structural surprise back to Loop 1; route runtime/visual defects (`Kind: code`) to Loop 2.
+
+This is a loop, not a one-way waterfall: after large `product/` edits or Loop 2 rewrites land, re-run a fast static Layer 1 coherence check (or targeted Layer 2 audit) before spending slow Layer 3 live cycles.
 
 After each owner decision pass in Loop 1:
 
@@ -34,15 +36,18 @@ After each owner decision pass in Loop 1:
 
 Runs against any subsystem where `product/` is already settled (hold subsystems whose Loop 1 product decision is still open to avoid throwaway rework).
 
-### 1. Collect and cluster `Kind: code` findings by root model
-Read open `Kind: code` findings from `product/reviews/*.md` (from any layer). **Never dispatch one agent per bug.** Group findings that share an underlying subsystem, trait, or UI component into one root-cause cluster (for example: all surface-vs-card identity bugs together, all raw-place escape/focus bugs together, all zombie deletions + stale test fixes together).
+### 1. Cluster `Kind: code` findings by root model
+Read open `Kind: code` findings from `product/reviews/*.md` (from any layer). **Never dispatch one agent per bug.** Group findings that share an underlying subsystem, trait, or UI component into one root-cause cluster — optimize clusters for clean architectural ownership, not avoiding rebases.
 
 ### 2. Delegate each cluster via `product-conform`
-Give each cluster to one builder agent in an isolated workspace/branch running the `product-conform` skill, passing only the cluster's finding data and relevant review file paths (so instructions live in `product-conform`, not ad-hoc prompts). The builder diagnoses the root model before coding, rewrites or simplifies the broken abstraction instead of adding narrow `if` patches, deletes dead legacy code, runs tests, captures **Before / After** screenshots or short videos when UI changes, and reports net simplification and any escalations back to Loop 1.
+Give each cluster to one builder agent in an isolated workspace/branch running `product-conform`, passing only the cluster's finding data and relevant review file paths (so instructions live in `product-conform`, not ad-hoc prompts). The builder diagnoses the root model before coding, rewrites or simplifies the broken abstraction instead of adding narrow `if` patches, deletes dead legacy code, runs tests, captures **Before / After** screenshots or short videos when UI changes, and reports net simplification and any escalations back to Loop 1.
 
-## Local HTML Review Server (optional for Layer 1/2, standard for Layer 3)
+### 3. Integrate and verify waves
+As cluster branches finish, integrate them sequentially onto the main branch — delegating heavy rebase, conflict resolution, and full test/build/lint verification to an integrator helper to keep coordinator context clean. Update resolved findings' `Status:` in `product/reviews/` and remove stale `status:` lines in `product/*.md`, surfacing any `product/` diffs for manual owner review.
+
+## Local HTML Review Server (for 4+ decisions or visual Layer 3 passes)
 
 When presenting a batch of decisions or clusters to the owner, serve a lightweight local HTML review page (never committed to git) with:
 
-- **Decisions view:** one card per `Kind: product` decision, showing relevant evidence/captures/videos, crisp options, optional HTML prototypes in `product/design.md` tokens, and keyboard controls (`j`/`k`, `1`/`2`/`3`, `x` defer, `c` note) that auto-save to a local `decisions.json`.
+- **Decisions view:** one card per `Kind: product` decision, showing relevant evidence/captures/videos, crisp options with recommended defaults, optional HTML prototypes in `product/design.md` tokens, and keyboard controls (`j`/`k`, `1`/`2`/`3`, `x` defer, `c` note) that auto-save to a local `decisions.json`.
 - **Conformance view:** the clustered Loop 2 work (with approve/hold toggles before execution, or Before/After visual strips + `product/` diffs afterward) so the owner can skim in a minute and only intervene on exceptions.
