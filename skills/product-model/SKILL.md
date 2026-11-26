@@ -60,9 +60,10 @@ State findings and proposals in the model's vocabulary first (the journey, flow,
 
 ## Review layers (work in order)
 
-Product review and iteration work through three layers — one per artifact — settling earlier layers before spending slow live-app cycles below them:
+Product review and iteration work through four layers, settling higher layers before spending cycles below them:
 
-1. **Layer 1 — Product (`product/` only, static):** `index.md`, `bet`s, `journey`s, screen shapes, cross-module coherence (`rejected:` ripples), and messy real-world variations/edge cases. Fast and deep; settles the model before touching code or booting the app.
+0. **Layer 0 — Rethink (`index.md` vs all `bet`s, static, periodic):** challenge the core metaphors, screen shapes, and `bet`s themselves — looking for patch accumulation, fighting human/model nature, and bet-vs-bet collisions that call for a whole-product leap.
+1. **Layer 1 — Product (`product/` only, static):** inside the current bets, walk journeys (pushing on realistic variations and non-happy-path cases) and check cross-module coherence (`rejected:` ripples). Fast and deep; settles the model before touching code or booting the app.
 2. **Layer 2 — Code (`product/` ↔ `code`, static):** bidirectional audit checking where code diverges from `product/`, carries zombies, exposes undocumented features, or keeps retired internal structures that fight the model.
 3. **Layer 3 — Live (running app, videos + screenshots):** driving a `journey` (and `screen` `states:`) on `laptop` or `phone` with real hands and eyes to catch runtime bugs (focus, scroll, hit targets) and visual craft issues (`design.md`).
 

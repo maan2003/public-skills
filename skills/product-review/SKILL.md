@@ -1,16 +1,26 @@
 ---
 name: product-review
-description: "Scoped product review organized into three layers — Layer 1 Product Review (static on product/), Layer 2 Code Audit (static product/ <-> code), and Layer 3 Live Review (running app with videos and screenshots) — writing living findings to product/reviews/<date>-<scope>.md. Load product-model and product-form first."
+description: "Scoped product review organized into four layers — Layer 0 Rethink (challenging core bets & metaphors from product/index.md), Layer 1 Product Review (static on product/), Layer 2 Code Audit (static product/ <-> code), and Layer 3 Live Review (running app with videos and screenshots) — writing living findings to product/reviews/<date>-<scope>.md. Load product-model and product-form first."
 user-invocable: true
 ---
 
 # Product Review
 
-A review inspects one artifact layer at a time and writes living findings to `product/reviews/<YYYY-MM-DD>-<scope>.md`. Work through the layers in order so you never waste slow live-app cycles catching spec flaws or dead code.
+A review inspects one layer at a time and writes living findings to `product/reviews/<YYYY-MM-DD>-<scope>.md`. Work through the layers in order so you never waste slow live-app cycles catching broken paradigms, spec flaws, or dead code.
 
-## Three layers (one per artifact)
+## Four layers
 
 Every review picks **one layer** and **one bounded scope**:
+
+### Layer 0 — Rethink (`product/index.md` vs all `bet`s & `rule`s, static, periodic)
+*Core question: "Holding ONLY `product/index.md` (`user`, `day`, `value`s) fixed, where are we fighting our own metaphor — what 2–3 radical inversions or bet replacements would collapse whole piles of rules and make the product dramatically simpler?"*
+
+Do **not** boot the app or polish small edge cases. Read `product/index.md` and every `product/*.md`, and hunt strictly for **paradigm-level stress**:
+- **Patch accumulation:** places where one concept or screen needs piles of `rule`s, exceptions, or workarounds to stay livable — a sign the underlying shape is upside-down.
+- **Fighting human or model nature:** places where the design forces people, thumbs, or AI models to behave against their grain.
+- **Bet-vs-bet collisions:** places where two core `bet`s grind against each other across modules.
+
+Propose 2–4 bold, whole-product alternatives (each naming which `bet`s/`rule`s it deletes, what new `costs:` it introduces, and why it serves `index.md` better). Ignore minor nits.
 
 ### Layer 1 — Product Review (`product/` only, static, fast)
 *Core question: "Where does this model break, contradict itself, trap a heavy daily user, or leave a real goal with no clean path?"*
@@ -49,7 +59,7 @@ To cover a whole product, run parallel `product-review` agents — one per journ
 Write the review to a separate living Markdown file under `product/reviews/` (for example `product/reviews/2026-11-26-journey-idea.md`, `product/reviews/2026-11-26-audit-gui.md`, or `product/reviews/2026-11-26-live-clear-waits-laptop.md`). Update statuses in place as findings are resolved.
 
 ```markdown
-# Review: <scope> (Layer <1|2|3>: <product|code|live>)
+# Review: <scope> (Layer <0|1|2|3>: <rethink|product|code|live>)
 
 - **Date:** YYYY-MM-DD
 - **Commit:** <short sha>
@@ -63,7 +73,7 @@ Write the review to a separate living Markdown file under `product/reviews/` (fo
 
 ### 1. <short concrete title>
 - **Kind:** product | code
-- **Layer:** product | code | live
+- **Layer:** rethink | product | code | live
 - **Status:** open | fixed | decided | wontfix
 - **Where:** `<module>.<Journey, Flow, or Screen>`
 - **Evidence:** `<product/ clause>`, `<file:line>`, or `<video/screenshot path>` + exact behavior

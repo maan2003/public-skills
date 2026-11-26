@@ -13,8 +13,10 @@ The core design: **separate product decisions from code conformance into two dec
 - **Loop 1 — Product Loop (human in the loop):** makes `product/` itself great (bets, journeys, edge cases, missing primitives, design language). Every edit to `product/` triggers manual owner review.
 - **Loop 2 — Code Conformance Loop (autonomous, minimal human oversight):** makes the built app cleanly match `product/`. Never dispatches one agent per bug — clusters code bugs by root model and delegates each cluster to a builder running `product-conform` so broken abstractions get rewritten instead of patched with narrow `if` band-aids.
 
-## Work through the three layers (and loop back as needed)
+## Work through the layers (and loop back as needed)
 
+0. **Layer 0 — Rethink (`index.md` vs all `bet`s, static, periodic):**
+   - Run periodically (or whenever rules/exceptions start piling up) before deep polish: ask 1–2 strong reviewers holding ONLY `product/index.md` fixed to challenge the core `bet`s and screen shapes and propose 2–4 radical simplifications. Settle any paradigm shift with the owner first, because a bet change invalidates everything below it.
 1. **Layer 1 — Product Review (`product/` only, static, fast):**
    - Fan out parallel `product-review` agents over `product/*.md` — **1 per `journey`** (pushing on realistic variations, edge cases, and non-happy-path situations a heavy daily user hits) plus **1 whole-`product/` coherence pass** (including `rejected:` ripples). No GUI boot.
    - Deduplicate across reviewers and present **one compact batch** of `Kind: product` decisions to the owner (short text for 1–3 calls, local HTML review page for 4+ calls) before investing in code rewrites or live captures.
