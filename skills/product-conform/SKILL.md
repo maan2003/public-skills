@@ -30,7 +30,7 @@ Inspect the whole subsystem around your cluster — traits, state structs, keyma
 - **Clean replacement model:** the simpler abstraction that eliminates the entire bug class by construction.
 - **Dead code to delete:** unreachable branches, obsolete modes, or rejected-feature remnants to remove alongside the rewrite.
 
-**No band-aid rule:** if a fix adds special-case `if` guards (such as `if is_terminal`, `if is_undo`, `if is_overlay`) to work around a trait or struct's wrong assumption, stop and fix or rewrite the trait or struct instead. Prefer a smaller, cleaner rewrite over a tiny surgical patch that leaves the broken model intact.
+**No band-aid rule:** if a fix adds special-case `if` guards (such as `if is_terminal`, `if is_undo`, `if is_overlay`) to work around a trait or struct's wrong assumption, stop and fix or rewrite the trait or struct instead. **Fear global coupling, never local grunt work:** substantial self-contained local code (clean rewrites, rich local tables/parsers, thorough tests) is cheap and welcome whenever it eliminates global complexity or makes the product strictly better.
 
 ### 3. Implement cleanly
 - Refactor or rewrite the underlying model so every finding in your cluster is resolved structurally.

@@ -51,6 +51,7 @@ To cover a whole product, run parallel `product-review` agents — one per journ
 ## Evaluation rules
 
 - **Work from the user's goal backward, not just the doc forward:** verifying written bullets catches contradictions; trying messy real-world intents catches missing primitives and dead ends.
+- **No Product Band-Aids — fear global complexity, never local grunt work:** when a flaw stems from a concept's core model (such as navigation history, command ranking, or verdict lifecycle), never recommend narrow special-case exceptions (`if destructive`, `if dealing`) to "keep changes small." Step one level up and compare clean redesigns of the concept. Judge options by **global conceptual simplicity and user delight**, never by how much contained local implementation work an agent must write.
 - **Targeted reference comparison (when judging shape or a core interaction):** compare against the best-in-class product for that specific job, noting whether an intentional `bet` justifies any extra cost. Flag borrowed-genre controls (e.g. modal buttons inside a keyboard-first editor).
 - **Require concrete evidence:** every finding must cite something verified — exact `product/<file>.md:<line>` clauses (Layer 1), exact `file:line` code behavior (Layer 2), or observed video clip/screenshot paths (Layer 3). Drop speculative filler.
 

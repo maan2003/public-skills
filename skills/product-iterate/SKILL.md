@@ -10,6 +10,8 @@ This skill coordinates multiple agents around `product/` while keeping human att
 
 The core design: **separate product decisions from code conformance into two decoupled loops**, using `product/*.md` as the contract between them. Rank both loops by `runs × cost` (high-frequency daily loops first; respect deferred or on-hold areas).
 
+**Fear global complexity, never local grunt work.** Agent implementation effort is cheap when complexity stays local and well-contained; what is expensive is **global complexity** — extra concepts/exceptions in `product/` or cross-module architectural coupling in `code`. Never settle for a narrow product band-aid to save lines of code; prefer ambitious, self-contained implementations that simplify the global model.
+
 - **Loop 1 — Product Loop (human in the loop):** makes `product/` itself great (bets, journeys, edge cases, missing primitives, design language). Every edit to `product/` triggers manual owner review.
 - **Loop 2 — Code Conformance Loop (autonomous, minimal human oversight):** makes the built app cleanly match `product/`. Never dispatches one agent per bug — clusters code bugs by root model and delegates each cluster to a builder running `product-conform` so broken abstractions get rewritten instead of patched with narrow `if` band-aids.
 
