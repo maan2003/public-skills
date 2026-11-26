@@ -43,7 +43,8 @@ Declarations and their labels:
 
 Optional labels on any declaration:
 
-- `status:` right after the heading when the declaration describes an agreed design that is not built yet, stating what the built product currently does instead.
+- `status:` right after the heading when the declaration describes an agreed design that is not built yet (or is on backlog), stating what the built product currently does instead.
+- `decided:` `YYYY-MM-DD · <one-line summary of what the owner explicitly reviewed and chose>`. Signals to future reviewers: do not churn this declaration for taste or propose a ground-up redesign unless the surrounding product or environment changed (a new conflict, broken assumption, or regression). Declarations **without** `decided:` are unreviewed open canvas where reviewers should be bold and propose full ambitious redesigns.
 - `rejected:` designs tried or proposed for this declaration and turned down — one line each with design, date, and reason. Keep `rejected:` current: when a design flips, prune entries that contradict the current choice so the list stays accurate memory rather than sediment.
 
 Refer to any declaration or action with a backtick token: `` `Card` `` inside the same module, `` `deal.Card` `` across modules, `` `Card.done` `` for an action.
@@ -79,8 +80,8 @@ Every edit to files under `product/` triggers manual review of those changed fil
 
 - `product-model-bootstrapping`: creating a repository's first `product/` directory and starter capture harness.
 - `product-form`: `product/design.md`, scriptable screenshot/video captures, HTML prototypes, and visual critique.
-- `product-review`: scoped review across the three layers — Layer 1 Product (`product/`), Layer 2 Code (`product/` ↔ `code`), and Layer 3 Live (running app) — saved to `product/reviews/`.
-- `product-iterate`: coordinating Loop 1 (Product) and Loop 2 (Code Conformance) across the three layers (`Product` → `Code` → `Live`) with an optional local HTML review page.
+- `product-review`: scoped review across the four layers — Layer 0 Rethink, Layer 1 Product (`product/`), Layer 2 Code (`product/` ↔ `code`), and Layer 3 Live (3A Runtime QA + 3B Visual Craft & Upward Discovery) — saved to `product/reviews/`.
+- `product-iterate`: coordinating Loop 1 (Product) and Loop 2 (Code Conformance) across the four layers (`Rethink` → `Product` → `Code` → `Live`) with an optional local HTML review page.
 - `product-conform`: autonomous Loop 2 builder that diagnoses and rewrites broken code models for a cluster of code bugs instead of adding narrow `if` band-aids.
 
 ## Adopting the convention
