@@ -13,7 +13,13 @@ A review judges the product at one explicit zoom level and writes its findings t
 An agent given the whole product spreads thin, skips edge cases, and produces generic surface remarks. Every review takes **one small, explicit scope** matched to its zoom level:
 
 - **`high-level` review (static: `product/` + code):** one `journey` end-to-end, one core area cluster, or one cross-cutting seam (such as keyboard/navigation consistency across screens, or phone ergonomics). Focus strictly on screen shapes, bets, mental model, cross-area friction, and weird or dumb flows revealed by `product/` and the implementation. Ignore minor visual nits; no need to boot the app.
-- **`flow` review (live app):** **one `flow` × one device** (for example, `chat.Write an idea` on `phone`). Drive the happy path, full typing/editing when writing is involved, and 3–4 realistic edge cases (empty, long text, multiple concurrent items/agents in one screen, cancel/undo/edit mid-flow, offline/error).
+- **`flow-spec` review (static: `product/`-first, deep flow & state-machine walkthrough):** **one `flow` (or tightly coupled pair, e.g. `deal.Clear what waits` + `chat.Answer a message`)**. Do NOT boot the GUI. Walk every step, `rule`, `does:`, `states:`, and `cases:` exhaustively on paper from the user's mental model — testing combinatorial and temporal edge cases that slow live-GUI runs miss:
+  - **Multi-actor & multi-item:** two items/agents in the same place at once; arriving mid-flow; repeated actions in a row.
+  - **Temporal & ordering:** what goes first on the next pull/open; what happens when something edits, arrives, or expires *before* vs *after* a user action (`done`, `reply`, `snooze`, `undo`).
+  - **Failure, offline & interruption:** leaving mid-flow, returning cold, undo/redo, offline queuing, refused actions, second device.
+  - **`rejected:` ripples:** whether any `does:` or `rule:` in this flow still carries consequences of a design listed under `rejected:` in this or another module.
+  Verify surprising spec rules against code only when needed to tell `Kind: product` (the spec itself is wrong/surprising) from `Kind: code` (code diverges from `product/`).
+- **`flow` review (live app):** **one `flow` × one device** (for example, `chat.Write an idea` on `phone`). Boot the app ONLY once the spec/logic is solid, to judge hands-on feel, keystrokes/mode transitions, focus/scroll smoothness, and real runtime behavior across the happy path and key edge cases. Record short videos and screenshots.
 - **`polish` review (live app):** **one `screen` × all declared states × one device** (for example, `chat.Thread` across empty, short, long history, stuck draft, flash, error, unpaired on `phone`). Run the visual critique from `product-form` on every state.
 - **`consistency` review (static):** cross-check `product/*.md` and `product/design.md` against each other and against the codebase for contradictions, stale wording, deleted concepts, broken token links, `not agreed` gaps, and **half-retired bets** — trace every `rejected:` entry across all other modules' `does:`, `rule:`, and `states:` to catch lingering consequences of a retired design that still live in another file.
 - **`reverse` review (`code → product/`, static):** walk the codebase in reverse against `product/*.md` to find (1) screens, actions, keybindings, protocols, crates, or tables that serve nothing in `product/` — tagged **zombie** (leftover from retired designs → `Kind: code` to delete) vs **undocumented** (real built feature → `Kind: product` to document or cut) — and (2) places where internal code structure is still modeled around a retired mental model and fights `product/`.
@@ -24,7 +30,7 @@ To review a whole product, run parallel `product-review` agents — one per boun
 
 1. **Load context:** read `product/index.md`, `product/design.md`, the module(s) in scope, and any existing `product/reviews/` files touching the same scope so you don't duplicate already-logged findings.
 2. **Gather real evidence for your zoom level:**
-   - For **`high-level`**, **`consistency`**, and **`reverse`**: inspect `product/*.md`, any existing captures in `product/design/`, and the actual implementation code to verify how flows, keys, states, and internal models really work (not just what the docs claim).
+   - For **`high-level`**, **`flow-spec`**, **`consistency`**, and **`reverse`**: inspect `product/*.md`, any existing captures in `product/design/`, and the actual implementation code to verify how flows, keys, states, and internal models really work (not just what the docs claim).
    - For **`flow`** and **`polish`**: launch disposable fixture state via the capture harness in `product/design/` and drive the built product the way the user does (keyboard on laptop, taps/flicks on phone). Record **short videos** for flows, typing, scrolling, and multi-step interactions; capture **screenshots** for static states and layout defects. Inspect every capture yourself.
 3. **Evaluate at the right zoom level:**
    - **Shape & mental model (`high-level`):** does each screen's shape serve the heaviest flow landing on it, or does it force scrolling, hunting, or holding state in memory? Are there unnecessary screens, redundant concepts, or broken boundaries between areas?
@@ -55,7 +61,7 @@ Structure the file concisely:
 
 ### 1. <short concrete title>
 - **Kind:** product | code
-- **Level:** high-level | flow | polish
+- **Level:** high-level | flow-spec | flow | polish | consistency | reverse
 - **Status:** open | fixed | decided | wontfix
 - **Where:** `<module>.<Flow or Screen>` (step or state)
 - **Evidence:** `<video or screenshot path>` or `<product/ clause + file:line>` + exact observed behavior
