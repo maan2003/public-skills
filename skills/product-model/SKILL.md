@@ -58,15 +58,15 @@ A module names only what the user can see, do, or know. Never name a function, t
 
 State findings and proposals in the model's vocabulary first (the journey, flow, step, what the user sees, and what it costs them). Put code references in a separate section after the product statement.
 
-## Zoom levels (work top-down)
+## Review layers (work in order)
 
-Product work operates at three zoom levels, always settled from top to bottom:
+Product review and iteration work through three layers — one per artifact — settling earlier layers before spending slow live-app cycles below them:
 
-1. `high-level`: `index.md`, `bet`s, `journey`s, screen shapes, and cross-area navigation. Settle this level before tuning individual flows or pixels, because a shape change invalidates work below it.
-2. `flow`: individual `flow`s across devices — step count, keybindings, thumb reach, modes, prompt/menu choreography, and edge/error handling, prioritized by `runs:`.
-3. `polish`: visual craft on individual `screen`s and `states:` — spacing, clipping, wrapping, token consistency, empty/loading/error states, and copy.
+1. **Layer 1 — Product (`product/` only, static):** `index.md`, `bet`s, `journey`s, screen shapes, cross-module coherence (`rejected:` ripples), and messy real-world variations/edge cases. Fast and deep; settles the model before touching code or booting the app.
+2. **Layer 2 — Code (`product/` ↔ `code`, static):** bidirectional audit checking where code diverges from `product/`, carries zombies, exposes undocumented features, or keeps retired internal structures that fight the model.
+3. **Layer 3 — Live (running app, videos + screenshots):** driving a `journey` (and `screen` `states:`) on `laptop` or `phone` with real hands and eyes to catch runtime bugs (focus, scroll, hit targets) and visual craft issues (`design.md`).
 
-If lower-level work exposes a flaw in a higher-level choice, escalate it as a `high-level` finding instead of patching around it.
+If lower-layer work exposes a flaw in `product/`, escalate it as a `Kind: product` decision instead of patching around it.
 
 ## Editing `product/` and manual review
 
@@ -78,8 +78,8 @@ Every edit to files under `product/` triggers manual review of those changed fil
 
 - `product-model-bootstrapping`: creating a repository's first `product/` directory and starter capture harness.
 - `product-form`: `product/design.md`, scriptable screenshot/video captures, HTML prototypes, and visual critique.
-- `product-review`: tightly scoped hands-on review of one journey, one `flow × device`, or one `screen × device`, saved to `product/reviews/`.
-- `product-iterate`: coordinating Loop 1 (Product) and Loop 2 (Code Conformance) top-down (`high-level` → `flow` → `polish`) with an optional local HTML visual review page.
+- `product-review`: scoped review across the three layers — Layer 1 Product (`product/`), Layer 2 Code (`product/` ↔ `code`), and Layer 3 Live (running app) — saved to `product/reviews/`.
+- `product-iterate`: coordinating Loop 1 (Product) and Loop 2 (Code Conformance) across the three layers (`Product` → `Code` → `Live`) with an optional local HTML review page.
 - `product-conform`: autonomous Loop 2 builder that diagnoses and rewrites broken code models for a cluster of code bugs instead of adding narrow `if` band-aids.
 
 ## Adopting the convention
