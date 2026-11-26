@@ -10,7 +10,7 @@ A review inspects one layer at a time and writes living findings to `product/rev
 
 ## Four layers
 
-Every review picks **one layer** and **one bounded scope**:
+Every review picks **one layer** and **one bounded scope**. **Layers are starting lenses, not walls:** a layer chooses where a reviewer starts so static passes stay fast and live passes start from real pixels, never to forbid noticing a higher-layer breakthrough. A Layer 3 reviewer is explicitly free to propose a Layer 1 flow change or Layer 0 bet inversion (with a quick HTML alternative when helpful) whenever visual or interaction friction reveals a deeper model flaw.
 
 ### Layer 0 — Rethink (`product/index.md` vs all `bet`s & `rule`s, static, periodic)
 *Core question: "Holding ONLY `product/index.md` (`user`, `day`, `value`s) fixed, where are we fighting our own metaphor — what 2–3 radical inversions or bet replacements would collapse whole piles of rules and make the product dramatically simpler?"*
@@ -41,12 +41,17 @@ Do **not** boot the app. Scope to **one subsystem** (for example, GUI crates vs 
 - **Reverse (`code → product/`):** screens, commands, keybindings, protocols, crates, or tables that serve nothing in `product/` — tagged **zombie** (leftover from retired designs → `Kind: code`, delete) vs **undocumented** (real live feature → `Kind: product`, document or cut) — plus places where internal code structure still reflects a retired mental model and fights `product/`.
 
 ### Layer 3 — Live Review (running app, videos + screenshots)
-*Core question: "Driving this with real hands and eyes, what feels broken, clunky, or visually wrong?"*
+*Core question: "Driving and looking at the real app under realistic messy load, what breaks, feels clunky, looks weak, or reveals a deeper product flaw?"*
 
-Run **after** Layers 1 and 2 settle. Scope to **one `journey` × one device** (or **one `screen` × all declared states × one device** for focused visual polish):
-- Launch disposable fixture state via the capture harness in `product/design/` and drive the built app as the user does (keyboard on laptop, thumb on phone).
-- Record **short videos** for journeys, transitions, typing, and scrolling; capture **screenshots** for static states and visual defects. Inspect every capture yourself before reporting.
-- Focus on what static reading can never catch: runtime bugs (focus loss, scroll jumps, broken hit targets, latency), hands-on flow cost (`value` `test:`s, key/tap friction, `escape`/`undo` mid-flow), and visual craft (`product-form`'s 8-point critique across all declared `states:`).
+Run **after** Layers 1 and 2 settle. Build and reuse **one shared "heavy workday" fixture** (instant seeded messy realistic state + local mock LLM/external APIs with zero external side effects, plus real host/app code for live transitions) so reviewers never waste time inventing toy state. Split Layer 3 into two distinct lenses:
+
+- **Layer 3A — Live Runtime QA (autonomous, Loop 2):**
+  - **Scripted Capture Matrix:** one fast deterministic command that runs keystroke flows over the heavy-workday fixture and outputs the full `Screen × Messy State` PNG gallery, short playable WebM flow videos, and a `manifest.json` (giving automatic Before/After diffs across waves).
+  - **Adversarial Exploratory QA (1 agent per `journey × device`):** drops into the same live heavy-workday fixture and tries to break the app like an impatient power user (rapid input, `escape` mid-prompt, scrolling while live updates arrive, host drops/reconnects, resizing). Reports concrete runtime/interaction failures (focus traps, scroll jumps, dropped keys, flicker, latency, broken hitboxes) with video/screenshot repro + exact key sequence (`Kind: code`).
+- **Layer 3B — Screen Visual Craft & Upward Discovery (agent-first, low human load):**
+  - Vision-capable reviewers inspect the real messy-data PNGs and WebMs like a principal designer — NOT merely running a mechanical linter checklist.
+  - Separate **craft fixes** (typography, hierarchy, density, scannability, contrast, clipping, alignment, stale labels → `Kind: code`, fixed autonomously and proven via Before/After real captures) from **upward escalations** (visual crowding, duplicated chrome, or awkward layout that exposes a Layer 1 flow gap or Layer 0 bet inversion → `Kind: product`, freely proposing the model change and an HTML alternative when helpful).
+  - Keep owner involvement light: present a crisp **Before/After real screenshot gallery** to skim and veto, reserving multi-option HTML redesign prototypes for genuine `design.md`/model shifts or screens the owner specifically wants alternatives for.
 
 To cover a whole product, run parallel `product-review` agents — one per journey, subsystem, or `journey × device` — rather than expanding one agent's scope.
 

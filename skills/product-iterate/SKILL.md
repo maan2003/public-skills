@@ -30,10 +30,11 @@ The core design: **separate product decisions from code conformance into two dec
    - Fan out parallel `product-review` agents by subsystem (e.g. GUI crates vs host/protocols) to find forward divergences (`product/ → code`), zombies, undocumented live features, and structural model drift (`code → product/`).
    - Route `undocumented` features and ambiguous deletions through Loop 1 first (*"Kill or Document?"*); cluster settled `Kind: code` bugs and confirmed zombies into Loop 2 conformance waves.
 3. **Layer 3 — Live Review (running app, videos + screenshots):**
-   - Once Layers 1 and 2 settle, fan out `product-review` agents per **`journey × device`** (ordered by `runs:`) — plus focused **`screen × device`** state passes where visual polish needs depth.
-   - Capture short videos for journeys/transitions and screenshots for states/defects. Escalate any structural surprise back to Loop 1; route runtime/visual defects (`Kind: code`) to Loop 2.
+   - **Shared Heavy-Workday Fixture:** maintain one fast, realistic seeded fixture + mock external APIs + deterministic Capture Matrix (`Screen × Messy State` PNGs + short WebM flow videos + `manifest.json`) + live QA session launcher.
+   - **Layer 3A — Live Runtime QA (autonomous, Loop 2):** run the Capture Matrix plus parallel adversarial exploratory QA agents (`journey × device`) hunting focus/scroll/key/flicker/latency bugs with video/screenshot repro → fix autonomously in Loop 2.
+   - **Layer 3B — Screen Visual Craft & Upward Discovery (agent-first, low human load):** vision-capable agents inspect the real messy captures to autonomously fix clear visual craft weaknesses (proven with Before/After real captures for a quick owner skim), and are **explicitly free to escalate upward** to Layer 1 or Layer 0 (with HTML alternatives when helpful) whenever visual friction exposes a deeper product-model flaw. Reserve multi-option HTML redesign galleries for bold model/`design.md` shifts or screens the owner specifically wants alternatives for.
 
-This is a loop, not a one-way waterfall: after large `product/` edits or Loop 2 rewrites land, re-run a fast static Layer 1 coherence check (or targeted Layer 2 audit) before spending slow Layer 3 live cycles.
+This is a loop, not a one-way waterfall — **layers are starting lenses, not walls**: after large `product/` edits or Loop 2 rewrites land, re-run fast static checks, and let Layer 3 real-pixel discoveries feed breakthroughs straight back up to Layers 0–1.
 
 After each owner decision pass in Loop 1:
 

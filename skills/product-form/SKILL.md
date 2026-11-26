@@ -27,34 +27,25 @@ Declarations:
 
 ## Captures and short videos
 
-Every project with a GUI maintains a scriptable capture harness in `product/design/` (using the project's headless compositor, browser automation, or simulator) that drives disposable fixture state at every target device size (such as laptop and phone) with named scenarios — never manual prose recipes with fragile hand-typed steps.
+Every project with a GUI maintains **one fast, deterministic "heavy workday" capture harness** in `product/design/` (using the project's headless compositor, browser automation, or simulator) backed by realistic messy seeded state + local mock external APIs (zero external side effects) — never fragile manual prose recipes or empty toy fixtures:
 
-Choose the medium by what is being examined:
-
-- **Screenshots (PNG):** static layout, density, wrapping, alignment, clipping, contrast, and screen states (`empty`, `loading`, `partial`, `error`, `full`).
-- **Short videos (WebM/MP4 playable in HTML `<video>`):** multi-step flows, typing/editing cadence, scrolling, transitions, menus/prompts opening and closing, phone thumb navigation, and error/reconnect behavior. Prefer a 5–20 second video over a wall of static frames whenever feel or sequence matters.
+- **Capture Matrix (`Screen × Messy State` + `Flow Videos`):** one command outputs PNG screenshots for every core screen across realistic hard states (overflow, long wrapped content, offline/away peers, inline errors, empty/loading), short playable WebM/MP4 flow videos (5–20s for transitions, typing cadence, scrolling, menus/prompts), and a `manifest.json` for automatic Before/After visual comparison across waves.
+- **Interactive QA Launcher:** boots the exact same heavy-workday fixture inside a live session so Layer 3A adversarial QA agents start immediately in realistic conditions.
 
 Always inspect captured screenshots and videos yourself before citing them as evidence.
 
-## HTML prototypes for proposals
+## HTML prototypes (on demand, not mandatory bloat)
 
-When proposing an unbuilt screen, a reshaped layout, or competing options for a `decide` item, build a self-contained **HTML/CSS prototype** styled with `design.md`'s exact tokens (`color`, `type`, `space`) rather than ASCII art or prose descriptions.
+When proposing a bold screen redesign, an unbuilt screen, or a Layer 0/1 structural inversion discovered from visual friction, build a self-contained **HTML/CSS prototype** styled with `design.md`'s tokens (`color`, `type`, `space`) using the same realistic messy content — never ASCII art.
 
-- Render every proposal at each relevant device viewport (e.g., laptop and phone widths side by side or toggleable).
-- Make multi-step flow proposals interactive (clickable/key-driven state transitions or stepped frame toggles) so the owner experiences the proposed flow in seconds.
-- Keep prototypes fast and throwaway — the goal is high-fidelity visual judgment before paying full implementation cost.
+- Keep owner review lightweight: do NOT force the owner through 3 mockups for every screen up front. Let agents fix clear visual craft weaknesses autonomously and show **Before/After real captures** first; reserve multi-option HTML prototypes for genuine `design.md`/model shifts or screens where the owner asks to explore alternatives.
+- Make interactive proposals clickable/typeable when cadence or layout shift matters, and keep prototypes fast and throwaway.
 
-## Visual critique checklist
+## Visual craft & upward discovery
 
-When reviewing a screen's form (Layer 3 `Live Review`, or after a visual change), inspect rendered captures across every declared state and device:
+When reviewing rendered captures (Layer 3B), inspect real messy-state captures like a principal designer — **do not confine yourself to pixel nitpicks**:
 
-1. **Squint test:** what stands out first matches the top items in the screen's `shows:`.
-2. **Hierarchy:** at most three emphasis levels per screen; each `color` and `type` token keeps one meaning.
-3. **Consistency:** shared `part`s look and behave identically across every screen they appear on.
-4. **Rhythm and geometry:** spacing obeys `space` tokens; no overlapping gutters/cursors, mid-line clipping, awkward wrapping, or dead chrome.
-5. **States:** `empty`, `loading`, `partial`, `error`, and `full` are all rendered and coherent (not unstyled error dumps or blank screens).
-6. **Legibility and reach:** text contrast is comfortable; attention states are distinguishable at a glance; touch targets on phone are comfortably reachable with one thumb.
-7. **Motion:** every animation/update communicates meaning and uses a `time` token without flicker or jumpiness.
-8. **Words:** every visible label uses the current `product/` vocabulary (no stale terminology from renamed features).
+1. **Upward model check (layers are lenses, not walls):** whenever a screen feels crowded, repetitive, or awkward to lay out, first ask whether styling is fighting a **Layer 1 flow or Layer 0 bet flaw** (for example, oldest-first threads forcing a stuck bottom draft and a recap fold). Escalate those boldly to Loop 1 instead of polishing around a bad bet.
+2. **Craft & hierarchy:** check scannability and squint-test hierarchy (at most three emphasis levels; each `color`/`type` token keeps one meaning), density and rhythm (`space` tokens; no clipping, overlapping gutters/cursors, dead chrome, or misaligned columns), consistency across shared `part`s, legibility/contrast/reach, meaningful `time`-token motion, exact current `product/` vocabulary, and full state coverage (`empty`, `loading`, `partial`, `error`, `full`).
 
-Each visual finding cites the screen, device, state, capture path (screenshot or video timestamp), what is wrong visually, and which token, part, or rule it violates.
+Each finding cites the screen, device, state, capture path (screenshot or video timestamp), what is wrong (or what higher-layer inversion it exposes), and which token, part, rule, or bet it affects.
