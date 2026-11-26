@@ -53,18 +53,18 @@ Structure the file concisely:
 ## Findings (ranked by `runs × cost`)
 
 ### 1. <short concrete title>
+- **Kind:** product | code
 - **Level:** high-level | flow | polish
-- **Action:** fix | decide
 - **Status:** open | fixed | decided | wontfix
 - **Where:** `<module>.<Flow or Screen>` (step or state)
-- **Evidence:** `<video or screenshot path>` + exact observed behavior
+- **Evidence:** `<video or screenshot path>` or `<product/ clause + file:line>` + exact observed behavior
 - **Cost:** what the user pays per visit × flow `runs:` (and which `value`, `bet`, `token`, or `rule` it violates)
-- **Direction:** concrete fix (for `fix`) or the 2–3 options worth prototyping visually (for `decide`)
+- **Direction:** concrete fix / underlying model issue (for `code`), or the 2–3 options worth deciding (for `product`)
 ```
 
-Tag actions cleanly:
+Tag every finding by **Kind** so product judgment and engineering fixes stay separate:
 
-- `fix`: clear bug, visual glitch, broken flow, stale copy, spec-vs-code drift, or obvious violation of `product/index.md` with one clear remedy.
-- `decide`: genuine product/UX trade-off, `bet` change, screen reshape, or unagreed state where owner taste should choose between visual options.
+- `product`: something in `product/` itself is wrong, missing (`not agreed`), contradictory, or suboptimal — belongs to the **Product Loop** (owner decision).
+- `code`: `product/` already defines the right behavior, and the implementation is broken, divergent, or weirdly modeled — belongs to the **Code Conformance Loop** (autonomous engineering fix).
 
 Do not modify product code during a review. Update `product/*.md` during a review only if explicitly asked; otherwise leave edits to the implementation pass.
