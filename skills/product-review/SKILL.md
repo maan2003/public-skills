@@ -25,9 +25,11 @@ Propose 2–4 bold, whole-product alternatives (each naming which `bet`s/`rule`s
 ### Layer 1 — Product Review (`product/` only, static, fast)
 *Core question: "Where does this model break, contradict itself, trap a heavy daily user, or leave a real goal with no clean path?"*
 
-Do **not** boot the app. Pick one scope:
-- **One `journey`:** walk the journey step by step, pushing on realistic variations, edge cases, and non-happy-path situations a heavy daily user hits — report where the model breaks, contradicts itself, traps the user, or leaves a real goal with no clean path.
-- **Whole `product/` (coherence):** cross-check all `product/*.md` files and `product/design.md` against each other (including every `rejected:` entry against other modules' `does:`, `rule:`, and `states:`, plus `not agreed` gaps) to catch cross-module contradictions and gaps outside any single journey.
+Do **not** boot the app. Pick one of four distinct Layer 1 lenses:
+- **Journey walkthrough (`one journey`):** walk an existing `## journey` step by step — transitions, failure modes, offline/retry seams, and edge cases — reporting where the model breaks, contradicts itself, or traps the user.
+- **Coherence audit (whole `product/`):** cross-check all `product/*.md` files and `product/design.md` against each other (including every `rejected:` entry against other modules' `does:`, `rule:`, and `states:`, key collisions, and `not agreed` gaps) to catch cross-module contradictions outside any single journey.
+- **Missing journeys audit (`index.md` vs all `## journey`s):** compare `product/index.md` (`user`, `day`, `value`s) against existing journeys to find high-frequency real user loops that have no journey at all — and the concrete traps that fall through the cracks because no journey owns them.
+- **User-intent variations (one `## day` slice or group of modules):** NOT generic error handling or prose nits — at every step of the happy path, invent realistic **95th–99th percentile slight twists** in what a heavy daily power user wants right then (for example, starting one idea on a different model, focusing the deal on one project, denying a push with instructions, overriding a context target) and check whether `product/` gives a clean path, an infuriating workaround, or a complete dead end.
 
 Only peek at code during Layer 1 when needed to tell whether a surprising behavior is a `product` spec flaw or a `code` bug.
 

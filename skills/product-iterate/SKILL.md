@@ -20,7 +20,11 @@ The core design: **separate product decisions from code conformance into two dec
 0. **Layer 0 — Rethink (`index.md` vs all `bet`s, static, periodic):**
    - Run periodically (or whenever rules/exceptions start piling up) before deep polish: ask 1–2 strong reviewers holding ONLY `product/index.md` fixed to challenge the core `bet`s and screen shapes and propose 2–4 radical simplifications. Settle any paradigm shift with the owner first, because a bet change invalidates everything below it.
 1. **Layer 1 — Product Review (`product/` only, static, fast):**
-   - Fan out parallel `product-review` agents over `product/*.md` — **1 per `journey`** (pushing on realistic variations, edge cases, and non-happy-path situations a heavy daily user hits) plus **1 whole-`product/` coherence pass** (including `rejected:` ripples). No GUI boot.
+   - Fan out parallel `product-review` agents over `product/*.md` across its four distinct lenses (no GUI boot):
+     1. **Journey walkthroughs** (1 per `journey` — transitions, failure modes, offline/retry seams).
+     2. **Coherence audit** (whole `product/` — contradictions, key collisions, `rejected:` ripples).
+     3. **Missing journeys audit** (`index.md` vs existing `## journey`s — unowned recurring loops and the traps inside them).
+     4. **User-intent variations** (1 per major `## day` slice — 95th–99th percentile slight twists a heavy daily user wants right inside a flow, hunting missing primitives and dead ends that happy-path walkthroughs glide past).
    - Deduplicate across reviewers and present **one compact batch** of `Kind: product` decisions to the owner (short text for 1–3 calls, local HTML review page for 4+ calls) before investing in code rewrites or live captures.
 2. **Layer 2 — Code Audit (`product/` ↔ `code`, static, fast):**
    - Fan out parallel `product-review` agents by subsystem (e.g. GUI crates vs host/protocols) to find forward divergences (`product/ → code`), zombies, undocumented live features, and structural model drift (`code → product/`).
