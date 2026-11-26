@@ -8,7 +8,7 @@ user-invocable: true
 
 `product-model` defines what the user sees and does; `product-form` defines how it looks, moves, and is shown visually. Form hangs directly off the model's declarations and adds no separate vocabulary.
 
-Always judge form in zoom order: do not polish layout or spacing on a screen whose high-level shape or flow is about to change.
+Always judge form in layer order: do not polish layout or spacing on a screen whose underlying bets or journeys (Layers 0–1) are still about to change.
 
 ## The rule of reproducible visuals
 
@@ -46,7 +46,7 @@ When proposing an unbuilt screen, a reshaped layout, or competing options for a 
 
 ## Visual critique checklist
 
-When reviewing a screen's form (Pass 3 `polish`, or after a visual change), inspect rendered captures across every declared state and device:
+When reviewing a screen's form (Layer 3 `Live Review`, or after a visual change), inspect rendered captures across every declared state and device:
 
 1. **Squint test:** what stands out first matches the top items in the screen's `shows:`.
 2. **Hierarchy:** at most three emphasis levels per screen; each `color` and `type` token keeps one meaning.
