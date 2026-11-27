@@ -45,6 +45,7 @@ Optional labels on any declaration:
 
 - `status:` right after the heading when the declaration describes an agreed design that is not built yet (or is on backlog), stating what the built product currently does instead.
 - `decided:` `YYYY-MM-DD · <one-line summary of what the owner explicitly reviewed and chose>`. Signals to future reviewers: do not churn this declaration for taste or propose a ground-up redesign unless the surrounding product or environment changed (a new conflict, broken assumption, or regression). Declarations **without** `decided:` are unreviewed open canvas where reviewers should be bold and propose full ambitious redesigns.
+- `todo:` acknowledged real gaps or future work that are **not designed yet** and intentionally parked for later — one bullet each (`<short description> · YYYY-MM-DD · <rough direction or why parked>`). Unlike `rejected:`, the owner does want to solve it later; unlike `status:`, it is not specified yet so Loop 2 must never build it, and reviewers should not re-flag parked `todo:` items unless asked.
 - `rejected:` designs tried or proposed for this declaration and turned down — one line each with design, date, and reason. Keep `rejected:` current: when a design flips, prune entries that contradict the current choice so the list stays accurate memory rather than sediment.
 
 Refer to any declaration or action with a backtick token: `` `Card` `` inside the same module, `` `deal.Card` `` across modules, `` `Card.done` `` for an action.
