@@ -52,7 +52,7 @@ Refer to any declaration or action with a backtick token: `` `Card` `` inside th
 
 ### Qualification
 
-A concept is something the user names or needs a word for. A journey is a goal stated without naming a screen (five to eight per product is typical). A flow is something the user comes back to do on one screen (a one-time setup qualifies only when its cost matters). A screen is a distinct place on arrival, not each state of one. A rule earns its place when forgetting it would make two concepts disagree. There is no completeness quota.
+A concept is something the user names or needs a word for. A journey is a goal stated without naming a screen (five to eight per product is typical). A flow is something the user comes back to do on one screen (a one-time setup qualifies only when its cost matters). Every distinct interactive view or composer that takes the window or opens as an overlay gets its own `screen` declaration (never hidden solely inside a `flow`, so visual craft passes never skip it); a `screen` is a distinct place on arrival, not each state of one. A rule earns its place when forgetting it would make two concepts disagree. There is no completeness quota.
 
 ## The language rule
 
@@ -60,16 +60,17 @@ A module names only what the user can see, do, or know. Never name a function, t
 
 State findings and proposals in the model's vocabulary first (the journey, flow, step, what the user sees, and what it costs them). Put code references in a separate section after the product statement.
 
-## Review layers (work in order)
+## Review lenses
 
-Product review and iteration work through four layers, settling higher layers before spending cycles below them:
+Product review and iteration use five plain lenses (defined in `product-review`), starting static before booting the app:
 
-0. **Layer 0 — Rethink (`index.md` vs all `bet`s, static, periodic):** challenge the core metaphors, screen shapes, and `bet`s themselves — looking for patch accumulation, fighting human/model nature, and bet-vs-bet collisions that call for a whole-product leap.
-1. **Layer 1 — Product (`product/` only, static):** inside the current bets, walk journeys (pushing on realistic variations and non-happy-path cases) and check cross-module coherence (`rejected:` ripples). Fast and deep; settles the model before touching code or booting the app.
-2. **Layer 2 — Code (`product/` ↔ `code`, static):** bidirectional audit checking where code diverges from `product/`, carries zombies, exposes undocumented features, or keeps retired internal structures that fight the model.
-3. **Layer 3 — Live (running app, videos + screenshots):** driving a `journey` (and `screen` `states:`) on `laptop` or `phone` with real hands and eyes to catch runtime bugs (focus, scroll, hit targets) and visual craft issues (`design.md`).
+- **Rethink** *(structural & paradigm shifts, static):* challenge core bets, metaphors, and screen shapes per `day` slice or across the product — even proposing edits to `product/index.md` when a rule there boxes out a cleaner workflow while keeping the product's essence intact.
+- **Model** *(static `product/`):* walk journeys (transitions, offline/retry/safety seams), check cross-module coherence (`rejected:` ripples), and push on realistic user-intent variations.
+- **Code** *(static `product/` ↔ `code`):* bidirectional audit for forward drift, zombies, undocumented features, and code abstractions fighting the model.
+- **Live QA** *(running app):* drive the heavy-workday fixture to catch runtime bugs (focus, scroll, keys, reconnects, hit targets, latency).
+- **Craft** *(screens & real pixels):* interactive HTML labs before building, and real-capture Before/After gut checks & pixel tuning after building (`design.md`).
 
-If lower-layer work exposes a flaw in `product/`, escalate it as a `Kind: product` decision instead of patching around it.
+Any lens can uncover a problem. When fixing an issue found in `Model`, `Craft`, or `Live QA`, weigh a local fix equally against going one level deeper into `Rethink` rather than patching around a weak concept.
 
 ## Editing `product/` and manual review
 
@@ -80,9 +81,9 @@ Every edit to files under `product/` triggers manual review of those changed fil
 ## Related skills
 
 - `product-model-bootstrapping`: creating a repository's first `product/` directory and starter capture harness.
-- `product-form`: `product/design.md`, scriptable screenshot/video captures, HTML prototypes, and visual critique.
-- `product-review`: scoped review across the four layers — Layer 0 Rethink, Layer 1 Product (`product/`), Layer 2 Code (`product/` ↔ `code`), and Layer 3 Live (3A Runtime QA + 3B Visual Craft & Upward Discovery) — saved to `product/reviews/`.
-- `product-iterate`: coordinating Loop 1 (Product) and Loop 2 (Code Conformance) across the four layers (`Rethink` → `Product` → `Code` → `Live`) with an optional local HTML review page.
+- `product-form`: `product/design.md`, scriptable screenshot/video captures, interactive HTML labs and pixel tuners, and visual critique.
+- `product-review`: scoped review across five lenses (`Rethink`, `Model`, `Code`, `Live QA`, `Craft`), saved to `product/reviews/`.
+- `product-iterate`: coordinating Loop 1 (Product) and Loop 2 (Code Conformance) across the five lenses with an optional local HTML review page.
 - `product-conform`: autonomous Loop 2 builder that diagnoses and rewrites broken code models for a cluster of code bugs instead of adding narrow `if` band-aids.
 
 ## Adopting the convention
