@@ -23,23 +23,24 @@ Do **not** boot the app or polish small edge cases. Scope to **one major `## day
 Hold the **essence of the product** (who the user is, their real day, what the product is fundamentally for) fixed — **`product/index.md` itself may be changed** when a `value`, `non-goal`, or `day` line is boxing out a markedly cleaner workflow, as long as the proposal preserves the essence and names the exact `index.md` edit explicitly. Propose 2–4 genuinely divergent alternatives (naming what each deletes, its honest new `costs:`, and why it serves the user better). Ignore minor nits.
 
 ### Model (static `product/` review)
-*Core question: "Where does this model break, contradict itself, trap a heavy daily user, or leave a real goal with no clean path?"*
+*Core question: "Where does this model break, contradict itself, leave a gap between journeys, trap a heavy daily user, or leave a real goal with no clean path?"*
 
-Do **not** boot the app. `Model` is unrestricted in what it can find inside `product/`. Pick one bounded angle:
-- **Journey walkthrough (`one journey`):** walk an existing `## journey` step by step — transitions, failure modes, offline/retry seams, multi-host states, and safety invariants — reporting where the model breaks, contradicts itself, or traps the user.
-- **Coherence audit (whole `product/`):** cross-check all `product/*.md` files and `product/design.md` against each other (including every `rejected:` entry against other modules' `does:`, `rule:`, and `states:`, key collisions, and `not agreed` gaps) to catch cross-module contradictions outside any single journey.
-- **User-intent variations (`one ## day` slice or group of modules):** NOT generic error handling or prose nits — at every step of the happy path, invent realistic **95th–99th percentile slight twists** in what a heavy daily user wants right then (such as starting one task on a different model, focusing attention on one project, or denying an action with instructions) and check whether `product/` gives a clean path, an awkward workaround, or a dead end.
+Do **not** boot the app. `Model` is unrestricted in what it can find inside `product/`. Slice parallel reviewers primarily by **`## day`** (plus one whole-product coherence pass) so secondary daily jobs are never starved and gaps *between* written journeys get caught:
+- **`## day` walkthrough & variations (`one ## day` slice):** walk every `## journey` belonging to that `day` step by step (transitions, failure modes, offline/retry seams, multi-host/peer states, safety invariants), inspect the gaps *between* journeys, AND at every step of the happy path invent realistic **95th–99th percentile slight twists** in what a heavy daily user wants right then (such as starting one task on a different model, focusing attention on one area, or denying an action with instructions) to see whether `product/` gives a clean path, an awkward workaround, or a dead end.
+- **Coherence audit (whole `product/`):** cross-check all `product/*.md` files and `product/design.md` against each other (including every `rejected:` entry against other modules' `does:`, `rule:`, and `states:`, key collisions, and `not agreed` gaps) to catch cross-module contradictions outside any single `day` slice.
 
 **Weigh two fix depths:** never shrink what `Model` reports, and never assume every finding deserves a local patch. When solving a finding wants permanent fields/chrome on a high-frequency screen, another mode, or extra exception rules, present **both** the local fix within the current model **and** the deeper `Rethink` direction that removes the underlying tension.
 
 Only peek at code during `Model` when needed to tell whether a surprising behavior is a `product` spec flaw or a `code` bug.
 
 ### Code (static `product/` ↔ `code` audit)
-*Core question: "Where does code fail `product/`, keep zombies, or use an internal structure that fights the model?"*
+*Core question: "Walking this daily job end-to-end through the real code with messy real-world inputs, what will actually hurt, surprise, slow down, or annoy the user?"*
 
-Do **not** boot the app. Scope to **one subsystem** (for example, GUI crates vs host/protocols) and check both directions:
-- **Forward (`product/ → code`):** behaviors, keys, or rules in `product/` that code implements wrong or omits (`Kind: code`).
-- **Reverse (`code → product/`):** screens, commands, keybindings, protocols, crates, or tables that serve nothing in `product/` — tagged **zombie** (leftover from retired designs → `Kind: code`, delete) vs **undocumented** (real live feature → `Kind: product`, document or cut) — plus places where internal code structure still reflects a retired mental model and fights `product/`.
+Do **not** boot the app. Slice parallel reviewers by **`## day`** (walking end-to-end across UI, backend/host, protocols, and storage — or by subsystem when targeting a single crate/layer) and inspect the code broadly without limiting yourself to a spec checklist:
+- **Forward (`product/ → code`):** behaviors, keys, states (`empty`/`loading`/`partial`/`error`/`full`), or safety rules in `product/` that code implements wrong or omits (`Kind: code`).
+- **Silent code defaults & product gaps (`code → product/`):** places where `product/` left a blank or used a smooth noun (like *"its subject"*, *"the error"*, *"ranked results"*) and code quietly filled it with a lazy or jarring default (raw user prompts as permanent titles, raw debug error strings echoed to the user, cryptic IDs, bad tie-breaks, missing automation, ugly truncation), plus undocumented live features (*kill or document?*) → `Kind: product` when the user needs to decide, `Kind: code` when the fix is obvious.
+- **Zombies & fighting abstractions:** dead screens, commands, keybindings, protocols, crates, or tables left over from retired designs, or internal data models that still reflect an old mental model and fight `product/` (`Kind: code`).
+- **Real-world traps visible in code:** what breaks or degrades under ugly real-world data (long pasted logs, thousands of items, flaky networks, crash/restart, concurrent sync, untrusted input, CPU/memory/latency waste) (`Kind: code`).
 
 ### Live QA (running app — runtime & interaction)
 *Core question: "Driving the real app under realistic messy load, what breaks, drops input, lags, flickers, or traps focus?"*
